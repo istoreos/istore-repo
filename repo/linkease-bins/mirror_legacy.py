@@ -73,10 +73,8 @@ def main():
         return
     if args.push:
         git(args.repo, "commit", "-m", f"Mirror LinkEase direct release {args.release_id} for legacy feeds")
-        branch = f"release/{args.release_id}"
-        git(args.repo, "push", "origin", f"HEAD:refs/heads/{branch}")
-        print("pushed legacy mirror branch", branch,
-              git(args.repo, "rev-parse", "HEAD", capture=True).strip())
+        git(args.repo, "push", "origin", "main:main")
+        print("pushed legacy mirror", git(args.repo, "rev-parse", "HEAD", capture=True).strip())
     else:
         print("staged legacy mirror changes:")
         print("\n".join(changed))

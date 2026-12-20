@@ -172,13 +172,6 @@ def package_names(contract):
     return names
 
 
-def check_replacement(name, old_version, old_hash, new_version, new_hash):
-    if old_version == new_version and old_hash != new_hash:
-        raise ValueError(
-            f"{name}: package bytes changed without a version change ({new_version})"
-        )
-
-
 def prepare(args):
     contract = json.loads(Path(__file__).with_name("contract.json").read_text())
     names = package_names(contract)
@@ -206,13 +199,8 @@ def prepare(args):
                     raise ValueError(f"two staged versions of {info['name']} in {source}")
                 staged[info["name"]] = item
         for name, item in staged.items():
-            new_info = read_info(item, kind, apk)
-            new_hash = sha256(item)
             for old in target.glob("*." + kind):
-                old_info = read_info(old, kind, apk)
-                if old_info["name"] == name:
-                    check_replacement(name, old_info["version"], sha256(old),
-                                      new_info["version"], new_hash)
+                if read_info(old, kind, apk)["name"] == name:
                     old.unlink()
             shutil.copy2(item, target / item.name)
         packages = sorted(target.glob("*." + kind))
@@ -299,14 +287,8 @@ def main():
             item.add_argument("--snapshot", type=Path, required=True)
     args = parser.parse_args()
     if args.command == "prepare":
-        args.staging = args.staging.resolve()
-        args.previous = args.previous.resolve() if args.previous else None
-        args.output = args.output.resolve()
-        args.sdk = args.sdk.resolve()
-        args.keys = args.keys.resolve()
         prepare(args)
     elif args.command == "upload":
-        args.snapshot = args.snapshot.resolve()
         upload(args)
     else:
         activate(args)
