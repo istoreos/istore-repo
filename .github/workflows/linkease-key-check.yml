@@ -1,0 +1,34 @@
+name: Verify repository signing key identity
+
+on:
+  push:
+    branches: [codex/linkease-direct-feed]
+    paths: [.github/workflows/linkease-key-check.yml]
+
+jobs:
+  public-key:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Derive public key from the existing signing secret
+        env:
+          BUILD_KEY: ${{ secrets.BUILD_KEY }}
+        run: |
+          python3 - <<'PY'
+          import base64
+          import os
+          from pathlib import Path
+
+          secret = base64.b64decode(os.environ['BUILD_KEY'], validate=True)
+          if len(secret) != 104:
+              raise SystemExit('unexpected usign secret key length')
+          public = secret[:2] + secret[32:40] + secret[72:]
+          Path('key-build.pub').write_text(
+              'untrusted comment: istore key\n'
+              + base64.b64encode(public).decode() + '\n'
+          )
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: current-key-build-public
+          path: key-build.pub
+          retention-days: 1

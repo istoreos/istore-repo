@@ -1,0 +1,81 @@
+{
+  "schema_version": 1,
+  "apps": {
+    "linkease": {
+      "arch": ["linkease", "linkease-runtime-transition"],
+      "noarch": ["luci-app-linkease", "luci-i18n-linkease-zh-cn"]
+    },
+    "linkease-common-bin": {
+      "arch": ["linkease-common-bin"],
+      "noarch": []
+    },
+    "linkeasefile": {
+      "arch": [],
+      "noarch": ["luci-lib-linkeasefile"]
+    },
+    "linkeasefull": {
+      "arch": ["linkease-app-entry", "linkeasefull", "linkeasefull-web"],
+      "noarch": ["luci-app-linkeasefull", "luci-app-linkeasefull-embed", "luci-i18n-linkeasefull-zh-cn", "luci-lib-linkeaseauth"]
+    },
+    "baidudrive": {
+      "arch": ["baidudrive"],
+      "noarch": ["luci-app-baidudrive", "luci-i18n-baidudrive-zh-cn"]
+    },
+    "dockermanager": {
+      "arch": ["dockermanager"],
+      "noarch": ["luci-app-dockermanager"]
+    },
+    "istoreenhance": {
+      "arch": ["istoreenhance", "ks-cli"],
+      "noarch": ["luci-app-istoreenhance", "luci-i18n-istoreenhance-zh-cn"]
+    },
+    "mise": {
+      "arch": ["mise", "mise-runtime"],
+      "noarch": ["luci-app-mise"]
+    },
+    "linkspace": {
+      "arch": ["linkspace"],
+      "noarch": []
+    },
+    "agentflow": {
+      "arch": ["agentflow"],
+      "noarch": ["luci-app-agentflow", "luci-i18n-agentflow-zh-cn"]
+    },
+    "istorerouter": {
+      "arch": [],
+      "noarch": ["luci-app-istorerouter"]
+    },
+    "dsh": {
+      "arch": ["dsh", "dsh-native", "dsh-docker"],
+      "noarch": ["luci-app-dsh", "luci-i18n-dsh-zh-cn"]
+    },
+    "quickstart": {
+      "arch": ["quickstart", "quickstart-netpolicy"],
+      "noarch": ["luci-app-quickstart", "luci-i18n-quickstart-zh-cn"]
+    },
+    "fastnet": {
+      "arch": ["fastnet"],
+      "noarch": ["luci-app-fastnet", "luci-i18n-fastnet-zh-cn"]
+    },
+    "kai": {
+      "arch": ["kai", "kai-agent", "kai-runtime-tools"],
+      "noarch": []
+    },
+    "kaiplus": {
+      "arch": ["kaiplus", "kaiplus-sandbox"],
+      "noarch": ["luci-app-kaiplus", "luci-i18n-kaiplus-zh-cn"]
+    },
+    "linkmount": {
+      "arch": ["linkmount"],
+      "noarch": []
+    }
+  },
+  "source_exceptions": {
+    "bubblewrap": "Third-party dependency; remains in the Actions feed."
+  },
+  "legacy_only": {
+    "kai_session": "Published in the old feed, absent from the selected app source tree; retain for old installations.",
+    "luci-app-kai": "Published in the old feed, absent from the selected app source tree; retain for old installations."
+  },
+  "metadata_feed": "app-meta packages stay in all/meta"
+}
