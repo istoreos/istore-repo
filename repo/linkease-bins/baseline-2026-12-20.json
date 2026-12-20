@@ -1,0 +1,40 @@
+{
+  "checked_at": "2026-12-20T05:49:45.473806+00:00",
+  "feeds": {
+    "apk/aarch64_generic/nas": {
+      "index_sha256": "bc597d29c024fbedf2fd261a4d7a0f64710dfde33717b0ce0ef7d2d791f8dbb1",
+      "signature_valid": true
+    },
+    "apk/all/nas_luci": {
+      "index_sha256": "8f13e85aace8a68c63e7298f886a33cb8d010e18a37b598b87c30d643852314f",
+      "signature_valid": true
+    },
+    "apk/x86_64/nas": {
+      "index_sha256": "5c9fbb7e01c994703a7c32be3e44065d263bacfb569269d1a9efffda372d858c",
+      "signature_valid": true
+    },
+    "ipk/aarch64_cortex-a53/nas": {
+      "index_sha256": "c37412cd94483e5df13926207769f1f0e85ddcded5a0d9bf480ee16779783c6c",
+      "packages": 78,
+      "signature_sha256": "4bcfcd58ad5847d7ee32427ad7a41b9e47afe255e0df3d55940a513e5d51e06a",
+      "signature_valid": true
+    },
+    "ipk/all/nas_luci": {
+      "index_sha256": "248992db2dc9c1f3dcb5c94fba524fe9edf3e9b071bd7f87fdede9ef3177807e",
+      "packages": 271,
+      "signature_sha256": "58f525a608086c28c2e9b87b264b17c5dead292460da70c98aaab09bfe451cf4",
+      "signature_valid": true
+    },
+    "ipk/x86_64/nas": {
+      "index_sha256": "57f51d47dffdb75fa49d5bf6517a3fe8f0adf9ce6bd2eaac9c46b44f0765fa2e",
+      "packages": 79,
+      "signature_sha256": "f71c1513a16e4753fdd64aac5ad474dffcfa83f14dbb037dda889413afb0c20e",
+      "signature_valid": true
+    }
+  },
+  "public_keys": {
+    "served_apk_sha256": "17d39c124a39a0f0bf54601073ddb3d42bad45b40be9ad28c17e805bee04db08",
+    "served_ipk_sha256": "b08a8bf5591e916e9b89a4ae8d2e144ef4f34a87b53ff25cf301360a074c9fdd",
+    "signing_ipk_sha256": "b08a8bf5591e916e9b89a4ae8d2e144ef4f34a87b53ff25cf301360a074c9fdd"
+  }
+}
