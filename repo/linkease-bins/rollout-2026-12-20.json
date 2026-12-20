@@ -1,0 +1,29 @@
+{
+  "active_batches": 4,
+  "migrated_apps": [
+    "agentflow",
+    "baidudrive",
+    "dockermanager",
+    "dsh",
+    "fastnet",
+    "istoreenhance",
+    "istorerouter",
+    "kai",
+    "kaiplus",
+    "linkease",
+    "linkease-common-bin",
+    "linkeasefile",
+    "linkeasefull",
+    "linkmount",
+    "linkspace",
+    "mise",
+    "quickstart"
+  ],
+  "remaining_apps": [],
+  "not_yet_published": [
+    "dsh-native",
+    "dsh-docker",
+    "quickstart-netpolicy"
+  ],
+  "verified_package_files": 140
+}

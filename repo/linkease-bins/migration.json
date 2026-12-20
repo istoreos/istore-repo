@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "active_batches": 3,
+  "active_batches": 4,
   "batches": [
     ["istorerouter", "linkmount"],
     ["linkease", "linkease-common-bin", "linkeasefile", "linkeasefull", "baidudrive"],

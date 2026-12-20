@@ -72,6 +72,8 @@ feeds. It does not compile these binaries. Other packages follow the existing
 Actions path.
 
 ```sh
+python3 bin/bootstrap_mirror.py --repo legacy-mirror \
+  --borrow-from /mnt/sata1-1/istoreos-build/istore-repo
 python3 bin/mirror_legacy.py --snapshot snapshots/RELEASE \
   --repo legacy-mirror --sdk .tools/sdk --release-id RELEASE --push
 ```
