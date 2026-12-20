@@ -1,5 +1,9 @@
 name: iStore PR check
 
+permissions:
+  contents: read
+  pull-requests: read
+
 on:
   pull_request_target:
     types: [opened, synchronize, reopened, edited]
@@ -23,12 +27,31 @@ jobs:
           GITHUB_CONTEXT: ${{ toJson(github) }}
         run: echo "$GITHUB_CONTEXT"
 
-      - name: Fail on PR to branch other than pending
-        if: github.event_name != 'merge_group' && github.base_ref != 'pending'
+      - name: Fail on PR to unsupported branch
+        if: github.event_name != 'merge_group' && github.base_ref != 'pending' && github.base_ref != 'main'
         run: |
-          echo "Must PR to pending branch!" >&2
-          echo "::error title=PR Check failed::You MUST PR to pending branch!"
+          echo "PR must target pending or main" >&2
+          echo "::error title=PR Check failed::PR must target pending or main"
           exit 1
+
+      - name: Validate direct-feed PR to main
+        if: github.event_name != 'merge_group' && github.base_ref == 'main'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+          HEAD_REPO: ${{ github.event.pull_request.head.repo.full_name }}
+        run: |
+          set -e
+          [ "$HEAD_REPO" = "$REPO" ] || { echo "Main PR must come from this repository" >&2; exit 1; }
+          gh api --paginate "repos/$REPO/pulls/$PR_NUMBER/files" --jq '.[].filename' > changed-files
+          [ -s changed-files ] || { echo "Main PR has no changed files" >&2; exit 1; }
+          while IFS= read -r file; do
+            case "$file" in
+              repo/linkease-bins/*|bin/packages/*/nas/*.ipk|bin/apks/*/nas/*.apk|bin/packages/all/nas_luci/*.ipk|bin/apks/all/nas_luci/*.apk) ;;
+              *) echo "File is outside direct-feed PR scope: $file" >&2; exit 1 ;;
+            esac
+          done < changed-files
 
       - name: Checkout base on PR to pending
         if: github.event_name != 'merge_group' && github.base_ref == 'pending'
