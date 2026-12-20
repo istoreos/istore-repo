@@ -2,10 +2,10 @@
 """Reject direct-feed packages submitted through istore-repo's pending branch."""
 
 import argparse
-import json
 from pathlib import Path
 
 from publish import package_names, read_info
+from rollout import load_state
 
 
 def main():
@@ -14,8 +14,9 @@ def main():
     parser.add_argument("--checkout", type=Path, required=True)
     parser.add_argument("--apk", type=Path, required=True)
     args = parser.parse_args()
-    contract = json.loads(Path(__file__).with_name("contract.json").read_text())
-    routes = package_names(contract)
+    contract, _, active = load_state(Path(__file__).resolve().parent)
+    selected = {"apps": {app: contract["apps"][app] for app in active}}
+    routes = package_names(selected)
     blocked = routes["arch"] | routes["noarch"]
     for line in args.file_list.read_text().splitlines():
         if not line:

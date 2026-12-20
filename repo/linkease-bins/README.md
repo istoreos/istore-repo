@@ -82,3 +82,25 @@ release complete. `ci-pending.yml` rejects selected packages arriving through
 the unrelated `pending` import route. The mirror script refuses a dirty
 checkout and never force-pushes. Keep the old feed mirror active for as long as
 supported clients rely on fixed legacy URLs.
+
+## Gradual ownership rollout
+
+`migration.json` is the rollout switch. Its four batches contain each of the 17
+apps once. Increase `active_batches` one step at a time after validating the
+direct snapshot and legacy mirror. `ci-pending.yml` rejects artifacts for active
+apps by their embedded package name. Inactive apps may still arrive through
+the existing Actions route until their batch is activated. This changes who
+publishes the next version; it does not add duplicate package sources to
+clients. The current `isfeeds.conf` keeps legacy `nas` and `nas_luci` URLs so
+installed clients remain on their familiar feed throughout the transition.
+
+```sh
+python3 bin/rollout.py --snapshot snapshots/RELEASE
+python3 bin/verify.py --snapshot snapshots/RELEASE --sdk .tools/sdk --keys .keys
+python3 bin/verify_compat.py --snapshot snapshots/RELEASE --sdk .tools/sdk
+```
+
+The source defines `dsh-native`, `dsh-docker`, and `quickstart-netpolicy`, but
+none is present in the current published repository. They stay in the contract
+for future locally built releases and appear in `not_yet_published`; remove a
+name from that list when both IPK and APK outputs are first promoted.
