@@ -41,6 +41,9 @@ def main():
     parser.add_argument("--sdk", type=Path, required=True)
     parser.add_argument("--keys", type=Path, required=True)
     args = parser.parse_args()
+    args.snapshot = args.snapshot.resolve()
+    args.sdk = args.sdk.resolve()
+    args.keys = args.keys.resolve()
     manifest = json.loads((args.snapshot / "snapshot.json").read_text())["feeds"]
     usign = args.sdk / "staging_dir/host/bin/usign"
     apk = args.sdk / "staging_dir/host/bin/apk"
