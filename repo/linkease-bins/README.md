@@ -16,6 +16,10 @@ third-party dependency under `kaiplus` and remains with the regular Actions
 packages. The legacy-only packages in the contract remain available for older
 installations until their source and ownership are resolved.
 
+When a staged package differs byte-for-byte from the previous snapshot,
+`publish.py prepare` requires a new package version. Replacing different bytes
+under the same version can leave existing clients on a cached old package.
+
 Audit source coverage and the existing repository tree with:
 
 ```sh
