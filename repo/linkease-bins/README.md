@@ -71,7 +71,8 @@ The six direct feeds are the source of truth for the selected package names.
 Older clients can still use `nas` and `nas_luci`: `mirror_legacy.py` copies the
 same binaries from a verified direct snapshot into a dedicated sparse checkout
 of `istore-repo` main, removes older versions by package metadata, and pushes a
-normal commit. The existing `ci.yml` then indexes, signs, and uploads those old
+release branch. Merge it into protected `main` after review. The existing
+`ci.yml` then indexes, signs, and uploads those old
 feeds. It does not compile these binaries. Other packages follow the existing
 Actions path.
 
@@ -86,7 +87,8 @@ Wait for the resulting `ci.yml` run to succeed, then compare versions and
 checksums of the selected packages in old and new feeds before declaring a
 release complete. `ci-pending.yml` rejects selected packages arriving through
 the unrelated `pending` import route. The mirror script refuses a dirty
-checkout and never force-pushes. Keep the old feed mirror active for as long as
+checkout and never force-pushes. The build host cannot push directly to the
+protected main branch. Keep the old feed mirror active for as long as
 supported clients rely on fixed legacy URLs.
 
 ## Gradual ownership rollout
