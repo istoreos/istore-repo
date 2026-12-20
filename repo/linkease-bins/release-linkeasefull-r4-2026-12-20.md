@@ -15,6 +15,8 @@
 - `root@192.168.30.7` (x86_64/IPK): `/bin/is-opkg update` and `/bin/is-opkg install luci-app-linkeasefull` installed `1.0.0-r4` and its dependencies from the existing `nas_luci` and `nas` URLs. Reinstalling non-whitelist `luci-lib-xterm 4.18.0` from the existing `store` feed succeeded. The downloaded r4 IPK SHA-256 matched the snapshot.
 - `root@192.168.3.117` (aarch64_generic/APK): the same update and install commands installed `luci-app-linkeasefull 1.0.0-r4` and its dependencies. Installing non-whitelist `app-meta-linkeasefull 3.0.32-r8` from the existing `meta` feed succeeded. The downloaded r4 APK SHA-256 matched the snapshot.
 - `apk fix --reinstall luci-lib-xterm` on the ARM device reported `APK unavailable, skipped` even though its old-feed package URL returned HTTP 200. This does not affect fresh installation tested through `app-meta-linkeasefull`; investigate APK reinstall semantics separately if that operation is required.
+- The x86 device's existing `/etc/opkg/keys` lacks the current repository IPK signing key. Its `is-opkg` wrapper omits `check_signature`, so the installation path above succeeds, while strict system `opkg` signature verification is not yet covered. The public feed signature was verified independently. The updated key is in the `istore` source branch (`d487c3f`); a future `luci-app-store` release must deliver it to existing devices.
+- This release proves the local build route for LinkEaseFull. Other selected package files in the direct snapshot were seeded from the prior repository; do not describe them as newly built by the local SDK pipeline until each receives its own versioned build and verification.
 
 ## Rollback reference
 
