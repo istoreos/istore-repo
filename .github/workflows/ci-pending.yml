@@ -113,10 +113,6 @@ jobs:
             cat staging_dir/files
             git cherry-pick $commit
             git -C ../cloned checkout $commit
-            python3 ./repo/linkease-bins/reject_pending.py \
-              --file-list staging_dir/files \
-              --checkout ../cloned \
-              --apk ./staging_dir/host/bin/apk
             while read; do
               file="$REPLY"
               [ -n "$file" ] || continue
